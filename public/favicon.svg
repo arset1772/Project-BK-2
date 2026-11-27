@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F766E"/>
+      <stop offset="100%" stop-color="#114B44"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bkGrad)"/>
+  <rect x="1" y="1" width="62" height="62" rx="15" fill="none" stroke="#2DD4BF" stroke-opacity="0.3" stroke-width="1.5"/>
+  <polygon points="32,9 52,18 32,27 12,18" fill="#F59E0B"/>
+  <polygon points="20,23.5 44,23.5 40,34 24,34" fill="#D97706"/>
+  <line x1="48" y1="19" x2="48" y2="34" stroke="#FDE68A" stroke-width="2"/>
+  <circle cx="48" cy="35" r="2" fill="#F59E0B"/>
+  <text x="32" y="55" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="900" font-size="19" fill="#FFFFFF" text-anchor="middle" letter-spacing="1">BK</text>
+</svg>
