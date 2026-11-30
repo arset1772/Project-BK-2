@@ -42,7 +42,7 @@
 
     <!-- Kop Surat Sekolah -->
     <div class="kop-header">
-        <h4>PEMERINTAH DAERAH PROVINSI</h4>
+        <h4>PEMERINTAH DAERAH PROVINSI JAKARTA BARAT</h4>
         <h5>DINAS PENDIDIKAN - SISTEM BIMBINGAN DAN KONSELING SEKOLAH</h5>
         <p>Jl. Pendidikan No. 123, Telepon: (021) 88997766 | Email: bk.sekolah@sch.id</p>
     </div>
