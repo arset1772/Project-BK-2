@@ -33,6 +33,9 @@
                         <td>
                             <strong class="text-dark">{{ $row->siswa->nama_lengkap ?? 'Siswa' }}</strong>
                             <small class="text-muted d-block">{{ $row->siswa->kelas ?? '-' }} (NISN: {{ $row->siswa->nisn ?? '-' }})</small>
+                            @if(!empty($row->siswa->no_wa))
+                                <small class="text-success d-block"><i class="bi bi-whatsapp me-1"></i>{{ $row->siswa->no_wa }}</small>
+                            @endif
                         </td>
                         <td>
                             <i class="bi bi-calendar3 me-1 text-primary"></i> {{ \Carbon\Carbon::parse($row->tanggal_sesi)->translatedFormat('d M Y') }}

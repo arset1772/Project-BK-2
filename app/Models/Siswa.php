@@ -57,9 +57,4 @@ class Siswa extends Authenticatable
     {
         return $this->hasMany(JadwalKonseling::class, 'siswa_id');
     }
-
-    public function pesanKonseling()
-    {
-        return $this->hasMany(PesanKonseling::class, 'siswa_id');
-    }
 }

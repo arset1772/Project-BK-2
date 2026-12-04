@@ -42,9 +42,4 @@ class GuruBk extends Authenticatable
     {
         return $this->hasMany(LogbookKonseling::class, 'guru_bk_id');
     }
-
-    public function pesanKonseling()
-    {
-        return $this->hasMany(PesanKonseling::class, 'guru_bk_id');
-    }
 }

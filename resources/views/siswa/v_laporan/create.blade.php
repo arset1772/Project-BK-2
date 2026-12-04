@@ -37,6 +37,18 @@
                         @enderror
                     </div>
 
+                    <div class="mb-3" id="noWaContainer">
+                        <label class="form-label fw-bold text-dark">No. WhatsApp Aktif <span class="text-danger">*</span></label>
+                        <div class="input-group has-validation">
+                            <span class="input-group-text bg-light text-success"><i class="bi bi-whatsapp"></i></span>
+                            <input type="text" name="no_wa" id="inputNoWa" value="{{ old('no_wa', $siswa->no_wa ?? '') }}" class="form-control @error('no_wa') is-invalid @enderror" placeholder="Contoh: 081234567890" required>
+                            @error('no_wa')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+                        <small class="text-muted d-block mt-1">Nomor WhatsApp disimpan ke data siswa agar Guru BK dapat menghubungi Anda untuk tindak lanjut.</small>
+                    </div>
+
                     <!-- Mode Anonim Toggle -->
                     <div class="card p-3 bg-light border-0 rounded-3 mb-4">
                         <div class="form-check form-switch mb-0">
@@ -46,7 +58,7 @@
                             </label>
                         </div>
                         <small class="text-muted mt-2 d-block">
-                            Jika diaktifkan, nama dan NISN Anda tidak akan disimpan di laporan ini. Guru BK hanya menerima informasi kronologi tanpa mengetahui identitas pelapor.
+                            Jika diaktifkan, nama, NISN, dan nomor WhatsApp Anda tidak akan disimpan di laporan ini. Guru BK hanya menerima informasi kronologi tanpa mengetahui identitas pelapor.
                         </small>
                     </div>
 
@@ -61,4 +73,22 @@
         </div>
     </div>
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const switchAnonim = document.getElementById('switchAnonim');
+    const noWaContainer = document.getElementById('noWaContainer');
+    const inputNoWa = document.getElementById('inputNoWa');
+
+    function toggleNoWa() {
+        const isAnon = switchAnonim.checked;
+        noWaContainer.style.display = isAnon ? 'none' : 'block';
+        inputNoWa.required = !isAnon;
+        inputNoWa.disabled = isAnon;
+    }
+
+    switchAnonim.addEventListener('change', toggleNoWa);
+    toggleNoWa();
+});
+</script>
 @endsection

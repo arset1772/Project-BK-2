@@ -23,22 +23,36 @@ class LaporanSiswaController extends Controller
     public function create()
     {
         return view('siswa.v_laporan.create', [
-            'judul' => 'Kirim Laporan Kasus / Pengaduan'
+            'judul' => 'Kirim Laporan Kasus / Pengaduan',
+            'siswa' => Auth::guard('siswa')->user(),
         ]);
     }
 
     public function store(Request $request)
     {
+        $isAnonim = $request->boolean('is_anonim');
+
         $validatedData = $request->validate([
             'kategori_masalah' => 'required|string|max:100',
             'deskripsi' => 'required|string|min:10',
+            'no_wa' => $isAnonim ? 'nullable|string|max:20' : 'required|string|min:9|max:20|regex:/^[0-9+\-\s]+$/',
         ], [
             'kategori_masalah.required' => 'Pilih kategori masalah yang sesuai.',
             'deskripsi.required' => 'Jelaskan kronologi atau deskripsi masalah Anda.',
             'deskripsi.min' => 'Deskripsi minimal 10 karakter.',
+            'no_wa.required' => 'Nomor WhatsApp aktif wajib diisi agar Guru BK dapat menindaklanjuti laporan.',
+            'no_wa.min' => 'Nomor WhatsApp minimal 9 digit.',
+            'no_wa.max' => 'Nomor WhatsApp maksimal 20 karakter.',
+            'no_wa.regex' => 'Format nomor WhatsApp hanya boleh berisi angka, spasi, +, atau -.',
         ]);
 
-        $isAnonim = $request->boolean('is_anonim');
+        $siswa = Auth::guard('siswa')->user();
+
+        if (!$isAnonim && $siswa && !empty($validatedData['no_wa'])) {
+            $siswa->update([
+                'no_wa' => trim($validatedData['no_wa']),
+            ]);
+        }
 
         LaporanSiswa::create([
             'siswa_id' => $isAnonim ? null : Auth::guard('siswa')->id(),

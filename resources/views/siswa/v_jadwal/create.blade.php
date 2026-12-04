@@ -51,6 +51,18 @@
                         </div>
                     </div>
 
+                    <div class="mb-3">
+                        <label class="form-label fw-bold text-dark">No. WhatsApp Aktif <span class="text-danger">*</span></label>
+                        <div class="input-group has-validation">
+                            <span class="input-group-text bg-light text-success"><i class="bi bi-whatsapp"></i></span>
+                            <input type="text" name="no_wa" value="{{ old('no_wa', $siswa->no_wa ?? '') }}" class="form-control @error('no_wa') is-invalid @enderror" placeholder="Contoh: 081234567890" required>
+                            @error('no_wa')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+                        <small class="text-muted d-block mt-1">Nomor WhatsApp disimpan ke data siswa agar Guru BK mudah mengonfirmasi jadwal sesi Anda.</small>
+                    </div>
+
                     <div class="mb-4">
                         <label class="form-label fw-bold text-dark">Catatan / Topik yang Ingin Dibahas</label>
                         <textarea name="catatan" rows="4" class="form-control @error('catatan') is-invalid @enderror" placeholder="Contoh: Diskusi hasil tes bakat minat jurusan kuliah, kendala belajar, dll...">{{ old('catatan') }}</textarea>
