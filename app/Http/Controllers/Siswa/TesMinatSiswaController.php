@@ -7,11 +7,13 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\PertanyaanBakatMinat;
 use App\Models\HasilTesSiswa;
+use App\Models\Siswa;
 
 class TesMinatSiswaController extends Controller
 {
     public function index()
     {
+        /** @var Siswa $siswa */
         $siswa = Auth::guard('siswa')->user();
         $riwayatTes = $siswa->hasilTes()->latest()->get();
 
@@ -138,7 +140,7 @@ class TesMinatSiswaController extends Controller
         return redirect()->route('siswa.tes-minat.show', $hasil->id)->with('success', 'Hasil Tes Bakat & Minat Kuliah Anda telah selesai dianalisis!');
     }
 
-    public function show($id)
+    public function show(string $id)
     {
         $siswaId = Auth::guard('siswa')->id();
         $hasil = HasilTesSiswa::where('id', $id)

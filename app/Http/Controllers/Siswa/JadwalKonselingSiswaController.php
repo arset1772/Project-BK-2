@@ -7,11 +7,13 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\JadwalKonseling;
 use App\Models\GuruBk;
+use App\Models\Siswa;
 
 class JadwalKonselingSiswaController extends Controller
 {
     public function index()
     {
+        /** @var Siswa $siswa */
         $siswa = Auth::guard('siswa')->user();
         $jadwalList = $siswa->jadwalKonseling()->with('guruBk')->latest()->get();
 
@@ -51,7 +53,7 @@ class JadwalKonselingSiswaController extends Controller
         ]);
 
         $siswa = Auth::guard('siswa')->user();
-        if ($siswa) {
+        if ($siswa instanceof Siswa) {
             $siswa->update([
                 'no_wa' => trim($validatedData['no_wa']),
             ]);

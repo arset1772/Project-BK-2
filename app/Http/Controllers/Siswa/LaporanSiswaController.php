@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\LaporanSiswa;
+use App\Models\Siswa;
 
 class LaporanSiswaController extends Controller
 {
@@ -48,7 +49,7 @@ class LaporanSiswaController extends Controller
 
         $siswa = Auth::guard('siswa')->user();
 
-        if (!$isAnonim && $siswa && !empty($validatedData['no_wa'])) {
+        if (!$isAnonim && $siswa instanceof Siswa && !empty($validatedData['no_wa'])) {
             $siswa->update([
                 'no_wa' => trim($validatedData['no_wa']),
             ]);

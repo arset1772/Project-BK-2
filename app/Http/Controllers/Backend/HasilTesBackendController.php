@@ -30,7 +30,7 @@ class HasilTesBackendController extends Controller
         ]);
     }
 
-    public function show($id)
+    public function show(string $id)
     {
         $hasil = HasilTesSiswa::with('siswa')->findOrFail($id);
 
@@ -40,7 +40,7 @@ class HasilTesBackendController extends Controller
         ]);
     }
 
-    public function cetakSiswa($id)
+    public function cetakSiswa(string $id)
     {
         $hasil = HasilTesSiswa::with('siswa')->findOrFail($id);
 
@@ -50,7 +50,7 @@ class HasilTesBackendController extends Controller
         ]);
     }
 
-    public function destroy($id)
+    public function destroy(string $id)
     {
         $hasil = HasilTesSiswa::findOrFail($id);
         $namaSiswa = $hasil->siswa->nama_lengkap ?? 'Siswa';

@@ -16,7 +16,7 @@ class EdukasiSiswaController extends Controller
         ]);
     }
 
-    public function show($id)
+    public function show(string $id)
     {
         $artikel = ArtikelEdukasi::findOrFail($id);
         return view('siswa.v_edukasi.show', [

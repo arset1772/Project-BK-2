@@ -5,11 +5,13 @@ namespace App\Http\Controllers\Siswa;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
 use App\Models\ArtikelEdukasi;
+use App\Models\Siswa;
 
 class BerandaSiswaController extends Controller
 {
     public function index()
     {
+        /** @var Siswa $siswa */
         $siswa = Auth::guard('siswa')->user();
         $tesTerakhir = $siswa->hasilTes()->latest()->first();
         $jumlahLaporan = $siswa->laporan()->count();
